@@ -13,7 +13,7 @@ const Header = () => {
           href="/"
           style={{ display: "flex", gap: 10, alignItems: "center" }}
         >
-          <Image src="logo.svg" alt="Sukuk" width={32} height={40} />
+          <Image src="/logo.svg" alt="Sukuk" width={32} height={40} />
           <span>Sukuk</span>
         </Link>
 
