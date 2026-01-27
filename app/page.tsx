@@ -1,7 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { link } from "fs";
-import { Bitcoin, TrendingDown, TrendingUp } from "lucide-react";
+import { Bitcoin, Link, TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import DataTable from "@/components/DataTable";
 const columns: DataTableColumn<TrendingCoin>[] = [
@@ -17,10 +16,10 @@ const columns: DataTableColumn<TrendingCoin>[] = [
       const item = coin.item;
 
       return (
-        <link href={`/coins/${item.id}`}>
+        <Link href={`/coins/${item.id}`}>
           <Image src={item.large} alt={item.name} width={36} height={36} />
           <p>{item.name}</p>
-        </link>
+        </Link>
       );
     },
   },
@@ -43,6 +42,7 @@ const columns: DataTableColumn<TrendingCoin>[] = [
             ) : (
               <TrendingDown width={16} height={16} />
             )}
+            {Math.abs(item.data.price_change_percentage_24h.usd).toFixed(2)}%
           </p>
         </div>
       );
